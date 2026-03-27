@@ -1,0 +1,49 @@
+================================================================================
+ECG HEARTBEAT CLASSIFICATION - FILE ACCESS GUIDE
+================================================================================
+
+PROJECT LOCATION: /app/ecg_classification/
+
+COMPLETE PACKAGE:
+- ecg_models_package.zip (17 MB) - Contains everything
+
+INDIVIDUAL FILES TO DOWNLOAD:
+
+1. ESSENTIAL FILES (Must have):
+   Location: /app/ecg_classification/models/
+   - cnn_model.h5 (3.2 MB) - Best trained model
+   - scaler.pkl (5 KB) - REQUIRED for preprocessing
+   - random_forest.pkl (55 MB) - Alternative model
+   - logistic_regression.pkl (2.3 KB) - Baseline model
+
+2. DOCUMENTATION:
+   Location: /app/ecg_classification/
+   - HOW_TO_USE_MODELS.md - Complete usage guide
+   - README.md - Full project documentation
+   - usage_examples.py - 10 code examples
+   - predict.py - Prediction script
+
+3. VISUALIZATIONS:
+   Location: /app/ecg_classification/outputs/
+   - eda_plots/ (3 PNG files)
+   - training_plots/ (1 PNG file)
+   - evaluation_results/ (4 PNG files, 1 CSV file)
+
+================================================================================
+ALTERNATIVE ACCESS METHODS:
+================================================================================
+
+Option A: Command Line Access (if you have terminal/SSH access)
+   cd /app/ecg_classification
+   ls -la
+
+Option B: File Browser (if available in your interface)
+   Navigate to: /app/ecg_classification/
+   Download files manually
+
+Option C: SCP/SFTP (if you have server access)
+   scp user@server:/app/ecg_classification/ecg_models_package.zip ./
+
+Option D: Request files to be uploaded to cloud storage
+
+================================================================================

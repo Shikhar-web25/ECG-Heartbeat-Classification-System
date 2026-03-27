@@ -1,0 +1,95 @@
+================================================================================
+ECG HEARTBEAT CLASSIFICATION - DATASET SETUP INSTRUCTIONS
+================================================================================
+
+IMPORTANT: Before running the training script, you must place the dataset files
+in the correct location.
+
+STEP 1: Download the Dataset
+-----------------------------
+The dataset can be obtained from Kaggle:
+https://www.kaggle.com/datasets/shayanfazeli/heartbeat
+
+Dataset Name: "ECG Heartbeat Categorization Dataset"
+Source: MIT-BIH Arrhythmia Database
+
+Files needed:
+- mitbih_train.csv (Training data: ~87,554 samples)
+- mitbih_test.csv (Test data: ~21,892 samples)
+
+
+STEP 2: Place Dataset Files
+----------------------------
+Copy the downloaded CSV files to this location:
+
+    ecg_classification/data/raw/
+
+Directory structure should look like:
+    ecg_classification/
+    ├── data/
+    │   └── raw/
+    │       ├── mitbih_train.csv  ← Place here
+    │       └── mitbih_test.csv   ← Place here
+
+
+STEP 3: Verify Dataset
+-----------------------
+Each CSV file should have:
+- NO header row
+- 188 columns total:
+  * Columns 0-186: ECG signal values (187 time steps)
+  * Column 187: Class label (0, 1, 2, 3, or 4)
+
+Example of first few rows (mitbih_train.csv):
+0.527,-0.496,-0.379,-0.212,...,0.0  (187 values + 1 label)
+
+
+STEP 4: Run Training
+--------------------
+Once files are in place, simply run:
+
+    cd ecg_classification
+    python train.py
+
+The script will automatically:
+✓ Verify dataset files exist
+✓ Load and preprocess data
+✓ Train all models
+✓ Generate visualizations
+✓ Save trained models
+
+
+TROUBLESHOOTING
+---------------
+If you see "FileNotFoundError":
+→ Check that CSV files are in data/raw/ directory
+→ Verify file names are exactly: mitbih_train.csv and mitbih_test.csv
+→ Ensure you're running train.py from the ecg_classification directory
+
+If dataset format is different:
+→ Check that CSV has 188 columns
+→ Verify no header row exists
+→ Last column should be integer labels (0-4)
+
+
+DATASET INFORMATION
+-------------------
+Total Samples: 109,446
+- Training: 87,554 (80%)
+- Test: 21,892 (20%)
+
+Original Classes (MIT-BIH):
+- Class 0: Normal beat (N)
+- Class 1: Supraventricular premature beat (S)
+- Class 2: Premature ventricular contraction (V)
+- Class 3: Fusion of ventricular and normal beat (F)
+- Class 4: Unclassifiable beat (Q)
+
+Binary Classification (This Project):
+- Class 0: Normal (Class 0 from original)
+- Class 1: Abnormal (Classes 1, 2, 3, 4 from original)
+
+
+For more information, see README.md
+
+================================================================================
